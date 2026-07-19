@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(NexusLob)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(include)
+
+add_executable(lob
+    src/main.cpp
+    src/price_level.cpp
+    src/order_book.cpp
+    src/matching_engine.cpp
+)   
+
+add_executable(test
+    src/price_level.cpp
+    src/order_book.cpp
+    src/matching_engine.cpp 
+    tests/test_cancel.cpp
+)
