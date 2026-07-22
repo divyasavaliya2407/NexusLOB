@@ -2,15 +2,30 @@
 #include <iomanip>
 #include "matching_engine.h"
 
-void MatchingEngine::process(Order &o){
-    if(o.type == OrderType::MARKET){
+void MatchingEngine::process(uint64_t id, uint64_t timestamp, double price,
+                 int qty, Side side, OrderType type){
+    if(type == OrderType::CANCEL){
+        book.cancel(id);
+        return;
+    }          
+    
+    Order* o = pool.allocate();
+    o->id        = id;
+    o->timestamp = timestamp;
+    o->price     = price;
+    o->qty       = qty;
+    o->side      = side;
+    o->type      = type;
+    o->prev      = nullptr;
+    o->next      = nullptr;
+
+    if(type == OrderType::MARKET){
         execute_market_order(o);
+        pool.deallocate(o);
     }
-    else if(o.type == OrderType::CANCEL){
-        book.cancel(o.id);
-    }
+    
     else{
-        book.insert(o);
+        book.insert(*o);
         match();
     }
 }
@@ -63,66 +78,72 @@ void MatchingEngine::print_fills()  {
 }
 
 
-void MatchingEngine::execute_market_order(Order &o){
-    if(o.side == Side::BUY ){
-        while(o.qty != 0){
+void MatchingEngine::execute_market_order(Order* o){
+    if(o->side == Side::BUY ){
+        while(o->qty != 0){
             Order* sell = book.best_ask_head();
 
             if(!sell) break;
 
             double trade_price = sell->price;
-            int trade_qty =std::min(sell->qty,o.qty);
+            int trade_qty =std::min(sell->qty,o->qty);
             
             
 
             Fill f;
-            f.buy_order_id = o.id;
+            f.buy_order_id = o->id;
             f.sell_order_id = sell->id;
             f.price = trade_price;
             f.qty = trade_qty;
 
             fills.push_back(f);
-            std::cout<< "[Fill] Buy#" << o.id <<" "<<"Sell#" << sell->id << " | ";
+            std::cout<< "[Fill] Buy#" << o->id <<" "<<"Sell#" << sell->id << " | ";
             std::cout << "Price: "<<trade_price <<" | " ;
             std::cout<< "Qty: " <<trade_qty;
             std::cout<<std::endl;
 
-            o.qty -= trade_qty;
+            o->qty -= trade_qty;
             sell->qty -= trade_qty;
 
-            if(sell->qty == 0) book.remove(sell->id);
+            if(sell->qty == 0) {
+                book.remove(sell->id);
+                pool.deallocate(sell);
+            }
             
         }
 
     }
 
-    if(o.side == Side::SELL ){
-        while(o.qty != 0){
+    if(o->side == Side::SELL ){
+        while(o->qty != 0){
             Order* buy = book.best_bid_head();
 
             if(!buy) break;
 
             double trade_price = buy->price;
-            int trade_qty =std::min(buy->qty,o.qty);
+            int trade_qty =std::min(buy->qty,o->qty);
 
             
 
             Fill f;
             f.buy_order_id = buy->id;
-            f.sell_order_id = o.id;
+            f.sell_order_id = o->id;
             f.price = trade_price;
             f.qty = trade_qty;
 
             fills.push_back(f);
-            std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << o.id << " | ";
+            std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << o->id << " | ";
             std::cout << "Price: "<<trade_price <<" | " ;
             std::cout<< "Qty: " <<trade_qty;
             std::cout<<std::endl;
 
-            o.qty -= trade_qty;
+            o->qty -= trade_qty;
             buy->qty -= trade_qty;
 
-            if(buy->qty == 0) book.remove(buy->id);
+            if(buy->qty == 0) {
+                book.remove(buy->id);
+                pool.deallocate(buy);   
+            }
             
         }
 

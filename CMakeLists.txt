@@ -13,11 +13,13 @@ add_executable(lob
     src/order_book.cpp
     src/matching_engine.cpp
     src/order_pool.cpp
+    
 )   
 
-# add_executable(test
-#     src/price_level.cpp
-#     src/order_book.cpp
-#     src/matching_engine.cpp 
-#     tests/test_cancel.cpp
-# )
+add_executable(test
+    src/price_level.cpp
+    src/order_book.cpp
+    src/matching_engine.cpp 
+    src/order_pool.cpp
+    tests/test_matching.cpp
+)

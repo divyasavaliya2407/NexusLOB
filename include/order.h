@@ -8,8 +8,8 @@ enum class Side{
 
 enum class OrderType{LIMIT,MARKET,CANCEL};
 
-struct Order{
-    uint64_t id;
+struct alignas(64) Order{
+    uint64_t id ;
     uint64_t timestamp;
     double price;
     int qty;

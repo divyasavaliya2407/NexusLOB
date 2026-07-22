@@ -4,10 +4,9 @@
 
 void test_limit_full_fill(){
     MatchingEngine engine;
-    Order o1{1, 1000, 505.0, 100, Side::BUY,  OrderType::LIMIT};
-    Order o2{2, 1001, 505.0, 100, Side::SELL, OrderType::LIMIT};
-    engine.process(o1);
-    engine.process(o2);
+    
+    engine.process(1, 1000, 505.0, 100, Side::BUY,  OrderType::LIMIT);
+    engine.process(2, 1000, 505.0, 100, Side::SELL,  OrderType::LIMIT);
     
     assert(engine.get_fills().size() == 1);
     assert(engine.get_fills()[0].qty == 100);
@@ -16,10 +15,9 @@ void test_limit_full_fill(){
 
 void test_limit_partial_fill(){
     MatchingEngine engine;
-    Order o1{1, 1000, 505.0, 100, Side::BUY,  OrderType::LIMIT};
-    Order o2{2, 1001, 505.0, 60, Side::SELL, OrderType::LIMIT};
-    engine.process(o1);
-    engine.process(o2);
+    
+    engine.process(1, 1000, 505.0, 100, Side::BUY,  OrderType::LIMIT);
+    engine.process(2, 1001, 505.0, 60, Side::SELL, OrderType::LIMIT);
     assert(engine.get_fills().size() == 1);
     assert(engine.get_fills()[0].qty == 60);
     assert(engine.get_book().best_bid() == 505.0);
@@ -28,10 +26,9 @@ void test_limit_partial_fill(){
 
 void test_market_full_fill() {
     MatchingEngine engine;
-    Order o1{1, 1000, 505.0, 100, Side::SELL, OrderType::LIMIT};
-    Order o2{2, 1001,   0.0, 100, Side::BUY,  OrderType::MARKET};
-    engine.process(o1);
-    engine.process(o2);
+    
+    engine.process(1, 1000, 505.0, 100, Side::SELL, OrderType::LIMIT);
+    engine.process(2, 1001,   0.0, 100, Side::BUY,  OrderType::MARKET);
     assert(engine.get_fills().size() == 1);
     assert(engine.get_fills()[0].qty == 100);
     std::cout << "PASS: test_market_full_fill\n";
@@ -39,10 +36,9 @@ void test_market_full_fill() {
 
 void test_market_exhausts_book() {
     MatchingEngine engine;
-    Order o1{1, 1000, 505.0,  60, Side::SELL, OrderType::LIMIT};
-    Order o2{2, 1001,   0.0, 100, Side::BUY,  OrderType::MARKET};
-    engine.process(o1);
-    engine.process(o2);
+    
+    engine.process(1, 1000, 505.0,  60, Side::SELL, OrderType::LIMIT);
+    engine.process(2, 1001,   0.0, 100, Side::BUY,  OrderType::MARKET);
     assert(engine.get_fills().size() == 1);
     assert(engine.get_fills()[0].qty == 60);
     

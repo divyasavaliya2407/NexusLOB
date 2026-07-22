@@ -1,21 +1,13 @@
 #include <iostream>
 #include "matching_engine.h"
-#include "order_pool.h"
+
 int main() {
+    MatchingEngine engine;
 
-    OrderPool pool;
+    engine.process(1, 1000, 510.0, 100, Side::BUY,  OrderType::LIMIT);
+    engine.process(2, 1001, 505.0,  60, Side::SELL, OrderType::LIMIT);
+    engine.process(3, 1002, 507.0,  40, Side::SELL, OrderType::LIMIT);
 
-std::cout << "Pool available before: " << pool.available() << "\n";  // 10000
-
-Order* o = pool.allocate();
-o->id    = 1;
-o->price = 505.0;
-o->qty   = 100;
-o->side  = Side::BUY;
-o->type  = OrderType::LIMIT;
-
-std::cout << "Pool available after alloc: " << pool.available() << "\n";  // 9999
-
-pool.deallocate(o);
-std::cout << "Pool available after free: " << pool.available() << "\n";   // 10000
-    }
+    engine.print_fills();
+    return 0;
+}
