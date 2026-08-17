@@ -1,7 +1,7 @@
 #include "order_pool.h"
 #include <stdexcept>
 
-OrderPool::OrderPool(){
+OrderPool::OrderPool() : pool(POOL_SIZE)    {
     for(int i=0;i<POOL_SIZE;i++){
         free_list.push_back(&pool[i]);
     }

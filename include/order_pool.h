@@ -5,7 +5,7 @@
 #include <cstddef>
 #include "order.h"
 
-static const size_t POOL_SIZE = 10000;
+static const size_t POOL_SIZE = 2000000;
 
 class OrderPool{
 public:
@@ -17,6 +17,6 @@ public:
     }
 
 private: 
-std::array<Order,POOL_SIZE> pool; //Order array[10000]
+std::vector<Order> pool; //Order array[10000]
 std::vector<Order*> free_list;
 };

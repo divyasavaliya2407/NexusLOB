@@ -1,14 +1,19 @@
 #include<iostream>
 #include <iomanip>
 #include "matching_engine.h"
+#include <x86intrin.h>
+MatchingEngine::MatchingEngine() : fill_log("fills.bin",std::ios::binary){}
 
 void MatchingEngine::process(uint64_t id, uint64_t timestamp, double price,
                  int qty, Side side, OrderType type){
+
     if(type == OrderType::CANCEL){
         book.cancel(id);
         return;
     }          
     
+    uint64_t start = __rdtsc();
+
     Order* o = pool.allocate();
     o->id        = id;
     o->timestamp = timestamp;
@@ -28,6 +33,9 @@ void MatchingEngine::process(uint64_t id, uint64_t timestamp, double price,
         book.insert(*o);
         match();
     }
+    uint64_t end = __rdtsc();
+    uint64_t latency = end - start;
+    latency_log.push_back(latency);
 }
 
 void MatchingEngine::match (){
@@ -51,13 +59,15 @@ void MatchingEngine::match (){
         f.qty = trade_qty;
         fills.push_back(f);
 
-        std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << sell->id << " | ";
-        std::cout << "Price: "<<trade_price <<" | " ;
-        std::cout<< "Qty: " <<trade_qty;
-        std::cout<<std::endl;
+        // std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << sell->id << " | ";
+        // std::cout << "Price: "<<trade_price <<" | " ;
+        // std::cout<< "Qty: " <<trade_qty;
+        // std::cout<<std::endl;
+
+        fill_log.write(reinterpret_cast<const char*> (&f),sizeof(Fill));
 
         buy->qty -= trade_qty;  
-        sell->qty -= trade_qty;
+        sell->qty -= trade_qty; 
 
         if(buy->qty == 0) book.remove(buy->id);
         if(sell->qty == 0) book.remove(sell->id);
@@ -76,6 +86,7 @@ void MatchingEngine::print_fills()  {
                   << " qty:"    << f.qty << "\n";
     }
 }
+
 
 
 void MatchingEngine::execute_market_order(Order* o){
@@ -97,10 +108,12 @@ void MatchingEngine::execute_market_order(Order* o){
             f.qty = trade_qty;
 
             fills.push_back(f);
-            std::cout<< "[Fill] Buy#" << o->id <<" "<<"Sell#" << sell->id << " | ";
-            std::cout << "Price: "<<trade_price <<" | " ;
-            std::cout<< "Qty: " <<trade_qty;
-            std::cout<<std::endl;
+            // std::cout<< "[Fill] Buy#" << o->id <<" "<<"Sell#" << sell->id << " | ";
+            // std::cout << "Price: "<<trade_price <<" | " ;
+            // std::cout<< "Qty: " <<trade_qty;
+            // std::cout<<std::endl;
+
+            fill_log.write(reinterpret_cast<const char*>(&f), sizeof(Fill));
 
             o->qty -= trade_qty;
             sell->qty -= trade_qty;
@@ -132,11 +145,12 @@ void MatchingEngine::execute_market_order(Order* o){
             f.qty = trade_qty;
 
             fills.push_back(f);
-            std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << o->id << " | ";
-            std::cout << "Price: "<<trade_price <<" | " ;
-            std::cout<< "Qty: " <<trade_qty;
-            std::cout<<std::endl;
+            // std::cout<< "[Fill] Buy#" << buy->id <<" "<<"Sell#" << o->id << " | ";
+            // std::cout << "Price: "<<trade_price <<" | " ;
+            // std::cout<< "Qty: " <<trade_qty;
+            // std::cout<<std::endl;
 
+            fill_log.write(reinterpret_cast<const char*>(&f), sizeof(Fill));
             o->qty -= trade_qty;
             buy->qty -= trade_qty;
 

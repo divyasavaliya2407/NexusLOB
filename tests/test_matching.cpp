@@ -9,7 +9,7 @@ void test_limit_full_fill(){
     engine.process(2, 1000, 505.0, 100, Side::SELL,  OrderType::LIMIT);
     
     assert(engine.get_fills().size() == 1);
-    assert(engine.get_fills()[0].qty == 100);
+    assert(engine.get_fills()[0].qty == 100);   
     std::cout<<"PASS: test_limit_full_fill\n";
 }
 
