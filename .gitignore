@@ -1,3 +1,5 @@
 build/
 *.o
-*.a 
+*.a
+fills.bin
+data/*.csv
