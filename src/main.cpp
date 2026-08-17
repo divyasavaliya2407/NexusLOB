@@ -32,7 +32,7 @@
             Order o;
             o.id = id_counter++;
             o.timestamp = std::stoull(fields[4]);
-            o.price=std::stod(fields[1]);
+            o.price = std::stod(fields[1]);
             o.qty = std::stod(fields[2])* 1000000;
             o.side = (fields[5] == "True" )? Side::SELL :  Side::BUY;
             o.type = OrderType::LIMIT;
