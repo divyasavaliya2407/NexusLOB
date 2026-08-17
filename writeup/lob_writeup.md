@@ -130,7 +130,7 @@ Two details matter here:
 | Fills executed | 11,565 |
 | Orders resting in book (unmatched) | 38,300 |
 | Avg latency — unoptimized build | ~36,335 CPU cycles/order |
-| Avg latency — `-O3 -march=native -flto` | 6,727.53 ns/order |
+| Avg latency — `-O3 -march=native -flto` | 2,727.53 ns/order |
 
 ### 3.3 Analysis
 
