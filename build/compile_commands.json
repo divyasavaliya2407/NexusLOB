@@ -1,0 +1,62 @@
+[
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/lob.dir/src/main.cpp.o -c /home/divya/Desktop/NexusLOB/src/main.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/main.cpp",
+  "output": "CMakeFiles/lob.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/lob.dir/src/price_level.cpp.o -c /home/divya/Desktop/NexusLOB/src/price_level.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/price_level.cpp",
+  "output": "CMakeFiles/lob.dir/src/price_level.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/lob.dir/src/order_book.cpp.o -c /home/divya/Desktop/NexusLOB/src/order_book.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/order_book.cpp",
+  "output": "CMakeFiles/lob.dir/src/order_book.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/lob.dir/src/matching_engine.cpp.o -c /home/divya/Desktop/NexusLOB/src/matching_engine.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/matching_engine.cpp",
+  "output": "CMakeFiles/lob.dir/src/matching_engine.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/lob.dir/src/order_pool.cpp.o -c /home/divya/Desktop/NexusLOB/src/order_pool.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/order_pool.cpp",
+  "output": "CMakeFiles/lob.dir/src/order_pool.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/test.dir/src/price_level.cpp.o -c /home/divya/Desktop/NexusLOB/src/price_level.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/price_level.cpp",
+  "output": "CMakeFiles/test.dir/src/price_level.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/test.dir/src/order_book.cpp.o -c /home/divya/Desktop/NexusLOB/src/order_book.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/order_book.cpp",
+  "output": "CMakeFiles/test.dir/src/order_book.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/test.dir/src/matching_engine.cpp.o -c /home/divya/Desktop/NexusLOB/src/matching_engine.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/matching_engine.cpp",
+  "output": "CMakeFiles/test.dir/src/matching_engine.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/test.dir/src/order_pool.cpp.o -c /home/divya/Desktop/NexusLOB/src/order_pool.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/src/order_pool.cpp",
+  "output": "CMakeFiles/test.dir/src/order_pool.cpp.o"
+},
+{
+  "directory": "/home/divya/Desktop/NexusLOB/build",
+  "command": "/usr/bin/g++  -I/home/divya/Desktop/NexusLOB/include  -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -O3 -march=native -flto -g -std=gnu++17 -o CMakeFiles/test.dir/tests/test_matching.cpp.o -c /home/divya/Desktop/NexusLOB/tests/test_matching.cpp",
+  "file": "/home/divya/Desktop/NexusLOB/tests/test_matching.cpp",
+  "output": "CMakeFiles/test.dir/tests/test_matching.cpp.o"
+}
+]

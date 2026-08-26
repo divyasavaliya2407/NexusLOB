@@ -17,6 +17,6 @@ public:
     }
 
 private: 
-std::vector<Order> pool; //Order array[10000]
+std::vector<Order> pool; 
 std::vector<Order*> free_list;
 };
